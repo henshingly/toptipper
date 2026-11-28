@@ -1,70 +1,113 @@
-<style type="text/css">
-p {
-  font: bold 0.9em Helvetica, Arial, Sans-Serif;
-  padding: 0.2em;
-  margin: 0em;
+<style>
+.toptipper {
+  --tt-accent: #0a8fd1;
+  --tt-bg: #ffffff;
+  --tt-text: #1d2733;
+  --tt-line: #d6e4ee;
+  --tt-stripe: #f2f8fc;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--tt-bg);
+  color: var(--tt-text);
+  font: 0.9rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  border: 1px solid var(--tt-line);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 15rem;
+  max-width: 100%;
 }
-#eins {
-  color: white;
-  text-shadow: 1px 1px grey, 1.5px 1.5px grey, 2px 2px grey;
-  top: 0;
-  left: 0;
-  transition: all 0.3s ease-out;
+.toptipper th,
+.toptipper td {
+  padding: 0.4rem 0.75rem;
 }
-#eins:hover { position: relative;
-  top: -2px;
-  left: -2px;
-  text-shadow: 1px 1px grey, 1.5px 1.5px grey, 2px 2px grey, 2.5px 2.5px grey, 3px 3px grey, 3.5px 3.5px grey;
+.toptipper thead th {
+  background: var(--tt-accent);
+  text-align: center;
+  font-size: 1rem;
 }
-.wround tr:last-child td:first-child {
-  padding: 5px 12px;
-  border-bottom: 1px solid hsl(215,30%,80%);
-  border-left: 1px solid hsl(215,30%,80%);
-  border-bottom-left-radius:10px;
+.toptipper thead a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
-.wround tr:last-child td:last-child {
-  padding: 5px 12px;
-  border-bottom: 1px solid hsl(215,30%,80%);
-  border-right: 1px solid hsl(215,30%,80%);
-  border-bottom-right-radius:10px;
+.toptipper thead a:hover,
+.toptipper thead a:focus {
+  text-decoration: underline;
 }
-.wround {
-  border-collapse: collapse
+.toptipper .tt-head th {
+  background: var(--tt-stripe);
+  color: var(--tt-accent);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--tt-line);
 }
-.wround td, .notround th {
-  border-bottom:1px solid #00BFFF;
-  padding:5px
+.toptipper tbody td {
+  border-bottom: 1px solid var(--tt-line);
 }
-.wround th {
-  background-color: #00BFFF;
-  color:white;
+.toptipper tbody tr:nth-child(even) td {
+  background: var(--tt-stripe);
 }
-.wround th:first-child {
-  border-top-left-radius: 10px
+.toptipper tbody tr:last-child td {
+  border-bottom: 0;
 }
-.wround th:last-child {
-  border-top-right-radius: 10px
+.toptipper .tt-rank {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  width: 2.5rem;
 }
-.wround .footer { 
-  font-size: 80%;
-  font-weight: normal;
+.toptipper .tt-name {
+  text-align: left;
+}
+.toptipper .tt-points {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.toptipper tbody tr:nth-child(1) .tt-rank {
+  box-shadow: inset 4px 0 0 #e0b400;
+  font-weight: 700;
+}
+.toptipper tbody tr:nth-child(2) .tt-rank {
+  box-shadow: inset 4px 0 0 #9aa5b1;
+  font-weight: 700;
+}
+.toptipper tbody tr:nth-child(3) .tt-rank {
+  box-shadow: inset 4px 0 0 #b87333;
+  font-weight: 700;
+}
+.toptipper tfoot td {
+  padding: 0.3rem 0.75rem;
+  text-align: right;
+  font-size: 0.75rem;
+  color: #66737f;
+  border-top: 1px solid var(--tt-line);
 }
 </style>
-<table class="wround">
-  <tr>
-    <th colspan="3"><a href="<!--URLTipp-->"><p id="eins"><!--gotoTipp--></p></a></th>
-  </tr>
-  <tr bgcolor="#00BFFF">
-    <td align="center"><acronym title="Platz">P</acronym></td>
-    <td align="left"><acronym title="Name">Name</acronym></td>
-    <td align="right"><acronym title="Punkte">Punkte</acronym></td>
-  </tr><!-- BEGIN Inhalt -->
-  <tr>
-    <td align="center"><!--Platz--></td>
-    <td align="left"><!--Name--></td>
-    <td align="right"><!--Punkte--></td>
-  </tr><!-- END Inhalt -->
-  <tr>
-    <td class="footer" valign="bottom" colspan="3" align="right"><!--LetzteAuswertung--></td>
-  </tr>
+<table class="toptipper">
+  <thead>
+    <tr>
+      <th colspan="3"><a href="<!--URLTipp-->"><!--gotoTipp--></a></th>
+    </tr>
+    <tr class="tt-head">
+      <th scope="col" title="Platz">P</th>
+      <th scope="col" class="tt-name">Name</th>
+      <th scope="col" class="tt-points">Punkte</th>
+    </tr>
+  </thead>
+  <tbody>
+<!-- BEGIN Inhalt -->
+    <tr>
+      <td class="tt-rank"><!--Platz--></td>
+      <td class="tt-name"><!--Name--></td>
+      <td class="tt-points"><!--Punkte--></td>
+    </tr>
+<!-- END Inhalt -->
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3"><!--LetzteAuswertung--></td>
+    </tr>
+  </tfoot>
 </table>

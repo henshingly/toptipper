@@ -1,16 +1,46 @@
-<table style="font-size:90%;border-spacing:0;border-collapse:collapse;border:1px solid black;" cellspacing="0" summary="">
- <tr style="font-weight:bold;border:1px solid black; background: #FF9933;">
-    <td align="right">Platz&nbsp;</td>
-    <td align="right">Name&nbsp;</td>
-    <td align="right">Punkte&nbsp;</td>
-</tr>
+<style>
+.toptipper-simple {
+  border-collapse: collapse;
+  font: 0.9rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1d2733;
+  background: #ffffff;
+  border: 1px solid #1d2733;
+}
+.toptipper-simple th,
+.toptipper-simple td {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #1d2733;
+}
+.toptipper-simple thead th {
+  background: #ff9933;
+  text-align: left;
+}
+.toptipper-simple tbody td {
+  background: #ccffcc;
+  font-weight: 700;
+}
+.toptipper-simple .tt-rank {
+  text-align: right;
+}
+.toptipper-simple .tt-points {
+  text-align: center;
+}
+</style>
+<table class="toptipper-simple">
+  <thead>
+    <tr>
+      <th scope="col" class="tt-rank">Platz</th>
+      <th scope="col">Name</th>
+      <th scope="col" class="tt-points">Punkte</th>
+    </tr>
+  </thead>
+  <tbody>
 <!-- BEGIN Inhalt -->
-<tr style="font-weight:bold;border:1px solid black; background: #ccffcc;">
-    <td align="left"><!--Platz--></td>
-    <td align="left"><!--Name--></td>
-    <td align="center"><!--Punkte--></td>
-  </tr>
+    <tr>
+      <td class="tt-rank"><!--Platz--></td>
+      <td><!--Name--></td>
+      <td class="tt-points"><!--Punkte--></td>
+    </tr>
 <!-- END Inhalt -->
-</table>  
-
- 
+  </tbody>
+</table>
