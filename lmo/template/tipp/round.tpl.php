@@ -77,6 +77,18 @@
   box-shadow: inset 4px 0 0 #b87333;
   font-weight: 700;
 }
+.toptipper .tt-trend {
+  font-size: 0.7em;
+  vertical-align: middle;
+  margin-left: 0.25rem;
+  cursor: default;
+}
+.toptipper .tt-up {
+  color: #1f9d55;
+}
+.toptipper .tt-down {
+  color: #d64545;
+}
 .toptipper tfoot td {
   padding: 0.3rem 0.75rem;
   text-align: right;
@@ -100,7 +112,7 @@
 <!-- BEGIN Inhalt -->
     <tr>
       <td class="tt-rank"><!--Platz--></td>
-      <td class="tt-name"><!--Name--></td>
+      <td class="tt-name"><!--Name--> <!--Trend--></td>
       <td class="tt-points"><!--Punkte--></td>
     </tr>
 <!-- END Inhalt -->

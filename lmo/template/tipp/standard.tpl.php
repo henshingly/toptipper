@@ -19,6 +19,16 @@
   background: #ccffcc;
   font-weight: 700;
 }
+.toptipper-simple .tt-trend {
+  font-size: 0.7em;
+  cursor: default;
+}
+.toptipper-simple .tt-up {
+  color: #1f7a3a;
+}
+.toptipper-simple .tt-down {
+  color: #b32424;
+}
 .toptipper-simple .tt-rank {
   text-align: right;
 }
@@ -38,7 +48,7 @@
 <!-- BEGIN Inhalt -->
     <tr>
       <td class="tt-rank"><!--Platz--></td>
-      <td><!--Name--></td>
+      <td><!--Name--> <!--Trend--></td>
       <td class="tt-points"><!--Punkte--></td>
     </tr>
 <!-- END Inhalt -->
