@@ -44,6 +44,8 @@ Die Datei kann beliebig umbenannt werden. Die Endung **`.tipp`** muss bleiben, u
 | `file=1l_2023-24.l98` | Deine Liga |
 | `template=round` | Name des Templates ohne die Endung `.tpl.php` |
 
+Der Trend vergleicht die Platzierung nach Punkten mit der vor dem letzten ausgewerteten Spieltag (Tipper mit gleichen Punkten teilen sich einen Platz). Tipper ohne frühere Tipps und eine Liga mit nur einem Spieltag zeigen keinen Pfeil. Das Pfeilzeichen zeigt beim Darüberfahren die Zahl der Plätze.
+
 Sind weniger Tipper vorhanden als bei `anzahl_tipper` eingestellt, werden nur die vorhandenen angezeigt. Tipper mit gleicher Punktzahl und gleicher Anzahl getippter Spiele teilen sich einen Platz, der Platz steht dann nur beim ersten.
 
 #### Einbinden (`tipp.php`)
@@ -69,6 +71,7 @@ Die Templates liegen in `template/tipp/` und können frei erstellt werden. Die Z
 | `<!--Platz-->` | Die Platzierung der Tipper (im Block `Inhalt`) |
 | `<!--Name-->` | Der Name der Tipper (im Block `Inhalt`) |
 | `<!--Punkte-->` | Die Punkte der Tipper (im Block `Inhalt`) |
+| `<!--Trend-->` | Pfeil ▲ oder ▼, wenn sich der Platz seit dem vorletzten Spieltag verändert hat (im Block `Inhalt`) |
 
 `round.tpl.php` ist eine moderne, abgerundete Tabelle mit Farbmarkierung für die Plätze 1 bis 3. Sie passt sich der Breite an. Die Farben lassen sich über die CSS-Variablen `--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` und `--tt-stripe` am Anfang des Templates ändern. `standard.tpl.php` ist eine schlichte Tabelle ohne Zusatzelemente.
 
@@ -116,6 +119,8 @@ The file can be renamed. The extension **`.tipp`** must stay, and the new name h
 | `file=1l_2023-24.l98` | Your league |
 | `template=round` | Template name without the extension `.tpl.php` |
 
+The trend compares the place by points with the one before the last evaluated matchday (tipsters with equal points share a place). Tipsters without earlier tips and a league with only one matchday show no arrow. The tooltip of the arrow shows the number of places.
+
 If there are fewer tipsters than `anzahl_tipper`, only the existing ones are shown. Tipsters with the same points and the same number of tipped games share a place, which is shown only for the first one.
 
 #### Including it (`tipp.php`)
@@ -141,6 +146,7 @@ The templates are in `template/tipp/` and can be created freely. The rows of the
 | `<!--Platz-->` | The place of the tipsters (inside the block `Inhalt`) |
 | `<!--Name-->` | The name of the tipsters (inside the block `Inhalt`) |
 | `<!--Punkte-->` | The points of the tipsters (inside the block `Inhalt`) |
+| `<!--Trend-->` | Arrow ▲ or ▼ if the place has changed since the matchday before the last one (inside the block `Inhalt`) |
 
 `round.tpl.php` is a modern, rounded table with colour marks for places 1 to 3. It adapts to the available width. The colours can be changed with the CSS variables `--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` and `--tt-stripe` at the top of the template. `standard.tpl.php` is a plain table without extras.
 
