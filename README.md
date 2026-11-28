@@ -8,73 +8,69 @@
 
 ## Deutsch
 
-| 1. **Systemvoraussetzung**<br/>2. **Zur Erklärung der Dateien**<br/>3. **Download** |                                                          |
-|:----------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Das Addon TopTipper zeigt eine Minitabelle<br>der Tipper im Tippspiel Deines LMO's. | ![](https://www.vest-sport.de/forum_files/toptipper.png) |
+Das Addon **Toptipper** zeigt eine Minitabelle der besten Tipper aus dem Tippspiel Deines LMO. Du kannst sie auf jeder Seite einbinden, zum Beispiel auf der Startseite Deines Vereins.
 
----
+![](https://www.vest-sport.de/forum_files/toptipper.png)
 
 ### Systemvoraussetzung
 
-- Lauffähiger LMO 4 mit Tippspiel
+- Lauffähiger [LMO](https://github.com/henshingly/lmo_php8) mit aktivem Tippspiel und mindestens einer Auswertung
+- PHP 8.2 oder neuer (wie der LMO)
 
----
+### Installation
 
-### Zur Erklärung der Dateien
+1. Kopiere den Inhalt des Ordners `lmo/` in das Hauptverzeichnis Deines LMO. Vorhandene Dateien mit gleichem Namen werden dabei überschrieben, sichere sie vorher.
+2. Passe die Konfiguration `config/tipp/kal.tipp` an (siehe unten).
+3. Binde `tipp.php` ein, oder übernimm den Inhalt in eine Seite Deiner Webseite.
 
-Der Inhalt des Downloads besteht aus 5 Dateien.
+### Die Dateien
 
-**toptipper.php**
+| Datei | Ordner | Zweck |
+|---|---|---|
+| `toptipper.php` | `addon/tipp/` | Das Addon selbst |
+| `kal.tipp` | `config/tipp/` | Konfiguration, beliebig umbenennbar |
+| `round.tpl.php`, `standard.tpl.php` | `template/tipp/` | Beispieltemplates |
+| `tipp.php` | LMO-Hauptverzeichnis | Beispielseite, die das Addon einbindet |
 
-Addon Datei
-befindet sich im Ordner 'addon/tipp/'
+#### Konfiguration (`config/tipp/kal.tipp`)
 
-**kal.tip**
+Die Datei kann beliebig umbenannt werden. Die Endung **`.tipp`** muss bleiben, und der neue Name muss in `tipp.php` bei `$multi` stehen (ohne Endung).
 
-befindet sich im Ordner 'config/tipp/'
-Ist für die Konfiguration zuständig und kann beliebig umbenannt werden. Hauptsache die Dateiendung ***.tipp** bleibt bestehen und der neue Name wird auch beim einbinden  berücksichtigt (siehe tipp.php).  
+| Eintrag | Bedeutung |
+|---|---|
+| `modus=1` | Bitte auf 1 lassen, ist für spätere Erweiterungen reserviert |
+| `anzahl_tipper=5` | Anzahl der Tipper in der Anzeige |
+| `all=0` | `0` zeigt die Wertung einer Liga (`file`), `1` die Gesamtwertung über alle Ligen |
+| `file=1l_2023-24.l98` | Deine Liga |
+| `template=round` | Name des Templates ohne die Endung `.tpl.php` |
 
-- Der Inhalt der Datei besteht aus  
+Sind weniger Tipper vorhanden als bei `anzahl_tipper` eingestellt, werden nur die vorhandenen angezeigt. Tipper mit gleicher Punktzahl und gleicher Anzahl getippter Spiele teilen sich einen Platz, der Platz steht dann nur beim ersten.
 
-| [config]          |                                                                                      |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| modus=1           | **// Modus auf 1 lassen kann man vielleicht noch mal gebrauchen**                    |
-| anzahl_tipper=10  | **// Anzahl der Tipper in der Anzeige**                                              |
-| all=0             | **// 0 oder 1, 0 zeigt das file (eine Liga), 1 die gesamt.aus (bei mehreren Ligen)** |
-| file=erg_dfb.l98  | **// eure Liga**                                                                     |
-| template=standard | **// Template Name ohne die Endung (.tpl.php)**                                      |
-
-**standard.tpl.php** und **round.tpl.php** (Beispieltemplates)
-
-befinden sich im Ordner 'template/tipp/'
-
-Die Templates können beliebig erstellt werden. Verfügbare Platzhalter sind derzeit:
-| Platzhalter      | Beschreibung                            |
-| ----------------:|:--------------------------------------- |
-| `<!--URLTipp-->` | **Der Link zum Tippspiel**              |
-| `<!--gotoTipp-->`| **Der Name für den Link zum Tippspiel** |
-| `<!--URLLMO-->`  | **Der Link zum LMO**                    |
-| `<!--gotoLMO-->` | **Der Name für den Link zum LMO**       |
-| `<!--Platz-->`   | **Die Platzierung der Tipper**          |
-| `<!--Name-->`    | **Der Name der Tipper**                 |
-| `<!--Punkte-->`  | **Die Punkte der Tipper**               |
-
-**tipp.php**
-
-befindet sich direkt im Root_Verzeichniss Ihres LMO's.
-Diese ist eigentlich nur eine Beispieldatei und dient zum Einbinden des ganzen Scriptes (Inhalt anpassen)
-
-- Beispiel:
+#### Einbinden (`tipp.php`)
 
 ```php
 <?php
-  $multi = "kal";  //in diesem Fall wird die von euch angepasste Datei kal.tip eingebunden.
-  require(dirname(__FILE__) . '/init.php');
-  include(PATH_TO_ADDONDIR . "/tipp/toptipper.php");
-?>
+$multi = 'kal'; // lädt config/tipp/kal.tipp
+require __DIR__ . '/init.php';
+include PATH_TO_ADDONDIR . '/tipp/toptipper.php';
 ```
 
----
+#### Templates
+
+Die Templates liegen in `template/tipp/` und können frei erstellt werden. Die Zeilen der Tipper stehen zwischen `<!-- BEGIN Inhalt -->` und `<!-- END Inhalt -->`. Verfügbare Platzhalter:
+
+| Platzhalter | Beschreibung |
+|---:|:---|
+| `<!--URLTipp-->` | Der Link zum Tippspiel |
+| `<!--gotoTipp-->` | Der Name für den Link zum Tippspiel |
+| `<!--URLLMO-->` | Der Link zum LMO |
+| `<!--gotoLMO-->` | Der Name für den Link zum LMO |
+| `<!--LetzteAuswertung-->` | Datum der letzten Aktualisierung der Liga |
+| `<!--Platz-->` | Die Platzierung der Tipper (im Block `Inhalt`) |
+| `<!--Name-->` | Der Name der Tipper (im Block `Inhalt`) |
+| `<!--Punkte-->` | Die Punkte der Tipper (im Block `Inhalt`) |
+
+`round.tpl.php` ist eine moderne, abgerundete Tabelle mit Farbmarkierung für die Plätze 1 bis 3. Sie passt sich der Breite an. Die Farben lassen sich über die CSS-Variablen `--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` und `--tt-stripe` am Anfang des Templates ändern. `standard.tpl.php` ist eine schlichte Tabelle ohne Zusatzelemente.
 
 ### Download
 
@@ -84,77 +80,70 @@ Diese ist eigentlich nur eine Beispieldatei und dient zum Einbinden des ganzen S
 
 ## English
 
-| 1. **Systemrequirement**<br/>2. **To explain the files**<br/>3. **Download**          |                                                          |
-|:------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| The TopTipper addon shows a mini table<br>of the tipsters in your LMO's betting game. | ![](https://www.vest-sport.de/forum_files/toptipper.png) |
+The **Toptipper** addon shows a mini table of the best tipsters of the prediction game of your LMO. You can include it on any page, for example on the home page of your club.
 
----
+![](https://www.vest-sport.de/forum_files/toptipper.png)
 
-### Systemrequirement
+### Requirements
 
-- Runnable LMO 4 with betting game
+- A working [LMO](https://github.com/henshingly/lmo_php8) with the prediction game enabled and at least one evaluation
+- PHP 8.2 or newer (like the LMO)
 
----
+### Installation
 
-### To explain the files
+1. Copy the content of the folder `lmo/` into the main directory of your LMO. Existing files with the same name are overwritten, so make a backup first.
+2. Adjust the configuration `config/tipp/kal.tipp` (see below).
+3. Include `tipp.php`, or copy its content into a page of your website.
 
-The content of the download consists of 5 files.
+### Files
 
-**toptipper.php**
+| File | Folder | Purpose |
+|---|---|---|
+| `toptipper.php` | `addon/tipp/` | The addon itself |
+| `kal.tipp` | `config/tipp/` | Configuration, can be renamed |
+| `round.tpl.php`, `standard.tpl.php` | `template/tipp/` | Sample templates |
+| `tipp.php` | LMO main directory | Sample page that includes the addon |
 
-Addon File
-is in the folder 'addon/tipp/'
+#### Configuration (`config/tipp/kal.tipp`)
 
-**kal.tip**
+The file can be renamed. The extension **`.tipp`** must stay, and the new name has to be set in `tipp.php` as `$multi` (without extension).
 
-located in the 'config/tipp/' folder
-Is responsible for the configuration and can be renamed as desired. The main thing is that the file extension ***.tipp** remains and the new name is also taken into account when integrating (see tipp.php).
+| Entry | Meaning |
+|---|---|
+| `modus=1` | Leave it at 1, reserved for future use |
+| `anzahl_tipper=5` | Number of tipsters shown |
+| `all=0` | `0` shows the ranking of one league (`file`), `1` the overall ranking of all leagues |
+| `file=1l_2023-24.l98` | Your league |
+| `template=round` | Template name without the extension `.tpl.php` |
 
-- The content of the file consists of
+If there are fewer tipsters than `anzahl_tipper`, only the existing ones are shown. Tipsters with the same points and the same number of tipped games share a place, which is shown only for the first one.
 
-| [config]          |                                                                                                |
-| ----------------- | ---------------------------------------------------------------------------------------------- |
-| modus=1           | **// You might be able to use the mode at 1 again**                                            |
-| anzahl_tipper=10  | **// Number of tipsters in the ad**                                                            |
-| all=0             | **// 0 or 1, 0 shows the file (one league), 1 shows the added values ​​(for several leagues)** |
-| file=erg_dfb.l98  | **// your league**                                                                             |
-| template=standard | **// template name without the ending (.tpl.php)**                                             |
-
-**standard.tpl.php** and **round.tpl.php** (Sample templates)
-
-are in the folder 'template/tipp/'
-
-
-The templates can be created arbitrarily. Available placeholders are currently:
-| placeholder      | Description                                   |
-| ----------------:|:--------------------------------------------- |
-| `<!--URLTipp-->` | **The link to the betting game**              |
-| `<!--gotoTipp-->`| **The name for the link to the betting game** |
-| `<!--URLLMO-->`  | **The Link to the LMO**                       |
-| `<!--gotoLMO-->` | **The name for the link to the LMO**          |
-| `<!--Platz-->`   | **The placement of the tipsters**             |
-| `<!--Name-->`    | **The name of the tipsters**                  |
-| `<!--Punkte-->`  | **The tipsters' points**                      |
-
-**tipp.php**
-
-is located directly in the root directory of your LMO.
-This is actually just an example file and is used to integrate the entire script (adjust content)
-
-- Example:
+#### Including it (`tipp.php`)
 
 ```php
 <?php
-  $multi = "kal";  //In this case, the kal.tip file you customized will be integrated.
-  require(dirname(__FILE__) . '/init.php');
-  include(PATH_TO_ADDONDIR . "/tipp/toptipper.php");
-?>
+$multi = 'kal'; // loads config/tipp/kal.tipp
+require __DIR__ . '/init.php';
+include PATH_TO_ADDONDIR . '/tipp/toptipper.php';
 ```
 
----
+#### Templates
+
+The templates are in `template/tipp/` and can be created freely. The rows of the tipsters are placed between `<!-- BEGIN Inhalt -->` and `<!-- END Inhalt -->`. Available placeholders:
+
+| Placeholder | Description |
+|---:|:---|
+| `<!--URLTipp-->` | The link to the prediction game |
+| `<!--gotoTipp-->` | The name for the link to the prediction game |
+| `<!--URLLMO-->` | The link to the LMO |
+| `<!--gotoLMO-->` | The name for the link to the LMO |
+| `<!--LetzteAuswertung-->` | Date of the last update of the league |
+| `<!--Platz-->` | The place of the tipsters (inside the block `Inhalt`) |
+| `<!--Name-->` | The name of the tipsters (inside the block `Inhalt`) |
+| `<!--Punkte-->` | The points of the tipsters (inside the block `Inhalt`) |
+
+`round.tpl.php` is a modern, rounded table with colour marks for places 1 to 3. It adapts to the available width. The colours can be changed with the CSS variables `--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` and `--tt-stripe` at the top of the template. `standard.tpl.php` is a plain table without extras.
 
 ### Download
 
 - [Download](https://github.com/henshingly/Toptipper/releases/)
-
----
