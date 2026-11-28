@@ -76,6 +76,53 @@ if (!isset($anztipper)) {
     $anztipper = 0;
 }
 
+// Change of the place compared to the situation before the last evaluated matchday.
+// Places are counted by points only (tipsters with equal points share a place).
+$trend = [];
+$lastRound = -1;
+for ($i = 0; $i < $anztipper; $i++) {
+    foreach ((array)($spielegetippt[$i] ?? []) as $round => $games) {
+        if ($games > 0 && $round > $lastRound) {
+            $lastRound = (int)$round;
+        }
+    }
+}
+if ($lastRound >= 1 && isset($tipppunkte)) {
+    $before = [];
+    for ($i = 0; $i < $anztipper; $i++) {
+        $played = 0;
+        $points = 0;
+        foreach ((array)($tipppunkte[$i] ?? []) as $round => $value) {
+            if ($round < $lastRound) {
+                $points += (int)$value;
+            }
+        }
+        foreach ((array)($spielegetippt[$i] ?? []) as $round => $games) {
+            if ($round < $lastRound) {
+                $played += (int)$games;
+            }
+        }
+        // Tipsters without games before the last matchday get no trend
+        $before[$i] = $played > 0 ? $points : null;
+    }
+    for ($i = 0; $i < $anztipper; $i++) {
+        if ($before[$i] === null) {
+            continue;
+        }
+        $placeBefore = 1;
+        $placeNow = 1;
+        for ($j = 0; $j < $anztipper; $j++) {
+            if ($before[$j] !== null && $before[$j] > $before[$i]) {
+                $placeBefore++;
+            }
+            if ($tipppunktegesamt[$j] > $tipppunktegesamt[$i]) {
+                $placeNow++;
+            }
+        }
+        $trend[$i] = $placeBefore - $placeNow;
+    }
+}
+
 // Never show more rows than there are tipsters
 $ende = min($start + $anzahlTipper - 1, $anztipper, count($tab0 ?? []));
 $lastGames = -1;
@@ -85,13 +132,21 @@ for ($x = $start; $x <= $ende; $x++) {
     if ($wertung == 'intern' && isset($teamintern) && $teamintern != ($tipp_tipperimteam[$i] ?? '')) {
         continue;
     }
-    $games = $spielegetippt[$i] ?? 0;
+    $games = $spielegetipptgesamt[$i] ?? 0;
     $points = $tipppunktegesamt[$i] ?? 0;
     // Tipsters with the same games and points share a place, shown only once
     $template->setCurrentBlock('Inhalt');
     $template->setVariable('Platz', ($games != $lastGames || $points != $lastPoints) ? $x . '.' : '&nbsp;');
     $template->setVariable('Name', htmlspecialchars((string)($tippernick[$i] ?? '')));
     $template->setVariable('Punkte', $points);
+    $change = $trend[$i] ?? 0;
+    if ($change > 0) {
+        $template->setVariable('Trend', '<span class="tt-trend tt-up" title="+' . $change . '">&#9650;</span>');
+    } elseif ($change < 0) {
+        $template->setVariable('Trend', '<span class="tt-trend tt-down" title="' . $change . '">&#9660;</span>');
+    } else {
+        $template->setVariable('Trend', '');
+    }
     $template->parseCurrentBlock();
     $lastGames = $games;
     $lastPoints = $points;
