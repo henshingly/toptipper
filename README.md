@@ -14,7 +14,7 @@ Das Addon **Toptipper** zeigt eine Minitabelle der besten Tipper aus dem Tippspi
 
 ### Systemvoraussetzung
 
-- Lauffähiger [LMO](https://github.com/henshingly/lmo_php8) mit aktivem Tippspiel und mindestens einer Auswertung
+- Lauffähiger [LMO](https://github.com/henshingly/lmo_php8) **ab Version 4.2.0** mit aktivem Tippspiel und mindestens einer Auswertung
 - PHP 8.2 oder neuer (wie der LMO)
 
 ### Installation
@@ -89,7 +89,7 @@ The **Toptipper** addon shows a mini table of the best tipsters of the predictio
 
 ### Requirements
 
-- A working [LMO](https://github.com/henshingly/lmo_php8) with the prediction game enabled and at least one evaluation
+- A working [LMO](https://github.com/henshingly/lmo_php8) **version 4.2.0 or newer** with the prediction game enabled and at least one evaluation
 - PHP 8.2 or newer (like the LMO)
 
 ### Installation
