@@ -39,9 +39,9 @@
 <table class="toptipper-simple">
   <thead>
     <tr>
-      <th scope="col" class="tt-rank">Platz</th>
-      <th scope="col">Name</th>
-      <th scope="col" class="tt-points">Punkte</th>
+      <th scope="col" class="tt-rank"><!--LabelPlatz--></th>
+      <th scope="col"><!--LabelName--></th>
+      <th scope="col" class="tt-points"><!--LabelPunkte--></th>
     </tr>
   </thead>
   <tbody>

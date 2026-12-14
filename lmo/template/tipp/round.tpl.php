@@ -103,9 +103,9 @@
       <th colspan="3"><a href="<!--URLTipp-->"><!--gotoTipp--></a></th>
     </tr>
     <tr class="tt-head">
-      <th scope="col" title="Platz">P</th>
-      <th scope="col" class="tt-name">Name</th>
-      <th scope="col" class="tt-points">Punkte</th>
+      <th scope="col" title="<!--LabelPlatz-->">#</th>
+      <th scope="col" class="tt-name"><!--LabelName--></th>
+      <th scope="col" class="tt-points"><!--LabelPunkte--></th>
     </tr>
   </thead>
   <tbody>

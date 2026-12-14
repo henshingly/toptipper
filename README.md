@@ -85,7 +85,7 @@ Die Templates liegen in `template/tipp/` und können frei erstellt werden. Die Z
 | `round` | Abgerundete Tabelle mit Titelzeile, Zebrastreifen und Farbmarkierung für die Plätze 1 bis 3. Passt sich der Breite an. |
 | `standard` | Schlichte Tabelle ohne Zusatzelemente. |
 
-- **Sprache:** `podium` und `compact` verwenden die Platzhalter `<!--LabelPlatz-->`, `<!--LabelName-->` und `<!--LabelPunkte-->`, ihre Beschriftungen folgen also der Sprache des LMO. Bei `round` und `standard` stehen die Spaltenköpfe fest auf Deutsch im Template.
+- **Sprache:** Alle vier Templates verwenden die Platzhalter `<!--LabelPlatz-->`, `<!--LabelName-->` und `<!--LabelPunkte-->`, die Beschriftungen folgen also der Sprache des LMO.
 - **Farben:** Sie stehen als CSS-Variablen (`--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` usw.) am Anfang des Templates und lassen sich dort ändern.
 - **Dunkelmodus (`podium`, `compact`):** Die Templates werden dunkel, wenn ein umgebendes Element die Klasse `lmo-darkmode` hat (dunkler LMO) und die Ansicht nicht auf Hell gestellt ist. Mit der zusätzlichen Klasse `tt-dark` am Template-Element (`<div class="tt-podium tt-dark">`) sind sie immer dunkel. Ohne diese Klassen bleiben sie hell, auch wenn der Besucher ein dunkles Betriebssystem benutzt.
 - **Eigene Templates:** Am einfachsten kopierst du ein vorhandenes Template, benennst es um und trägst den Namen bei `template=` ein.
@@ -175,7 +175,7 @@ The templates are in `template/tipp/` and can be created freely. The rows of the
 | `round` | Rounded table with a title row, zebra stripes and colour marks for places 1 to 3. Adapts to the available width. |
 | `standard` | Plain table without extras. |
 
-- **Language:** `podium` and `compact` use the placeholders `<!--LabelPlatz-->`, `<!--LabelName-->` and `<!--LabelPunkte-->`, so their labels follow the language of the LMO. In `round` and `standard` the column titles are fixed German text in the template.
+- **Language:** All four templates use the placeholders `<!--LabelPlatz-->`, `<!--LabelName-->` and `<!--LabelPunkte-->`, so the labels follow the language of the LMO.
 - **Colours:** They are CSS variables (`--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` etc.) at the top of the template and can be changed there.
 - **Dark mode (`podium`, `compact`):** The templates turn dark when a surrounding element has the class `lmo-darkmode` (dark LMO) and the view is not set to light. With the additional class `tt-dark` on the template element (`<div class="tt-podium tt-dark">`) they are always dark. Without these classes they stay light, even if the visitor uses a dark operating system.
 - **Own templates:** The easiest way is to copy an existing template, rename it and enter the name at `template=`.

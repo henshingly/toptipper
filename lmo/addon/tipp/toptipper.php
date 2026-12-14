@@ -123,6 +123,11 @@ if ($lastRound >= 1 && isset($tipppunkte)) {
     }
 }
 
+// Column titles for templates that have them outside the block (round, standard)
+$template->setVariable('LabelPlatz', htmlspecialchars((string)($text['tipp'][205] ?? '')));
+$template->setVariable('LabelName', htmlspecialchars((string)($text['tipp'][164] ?? '')));
+$template->setVariable('LabelPunkte', htmlspecialchars((string)($text['tipp'][38] ?? '')));
+
 // Never show more rows than there are tipsters
 $ende = min($start + $anzahlTipper - 1, $anztipper, count($tab0 ?? []));
 $lastGames = -1;
