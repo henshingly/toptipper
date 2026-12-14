@@ -136,6 +136,10 @@ for ($x = $start; $x <= $ende; $x++) {
     $points = $tipppunktegesamt[$i] ?? 0;
     // Tipsters with the same games and points share a place, shown only once
     $template->setCurrentBlock('Inhalt');
+    // Column titles (language of the LMO), usable inside the block by the templates
+    $template->setVariable('LabelPlatz', htmlspecialchars((string)($text['tipp'][205] ?? '')));
+    $template->setVariable('LabelName', htmlspecialchars((string)($text['tipp'][164] ?? '')));
+    $template->setVariable('LabelPunkte', htmlspecialchars((string)($text['tipp'][38] ?? '')));
     $template->setVariable('Platz', ($games != $lastGames || $points != $lastPoints) ? $x . '.' : '&nbsp;');
     $template->setVariable('Name', htmlspecialchars((string)($tippernick[$i] ?? '')));
     $template->setVariable('Punkte', $points);
@@ -155,10 +159,6 @@ for ($x = $start; $x <= $ende; $x++) {
 $template->setVariable('LetzteAuswertung', '<span title="' . htmlspecialchars((string)$text[406]) . '">' . $stand . '</span>');
 $template->setVariable('gotoTipp', $text['tipp'][94]);
 $template->setVariable('gotoLMO', $text['tipp'][52]);
-// Labels for the column titles of the templates (language of the LMO)
-$template->setVariable('LabelPlatz', htmlspecialchars((string)($text['tipp'][205] ?? '')));
-$template->setVariable('LabelName', htmlspecialchars((string)($text['tipp'][164] ?? '')));
-$template->setVariable('LabelPunkte', htmlspecialchars((string)($text['tipp'][38] ?? '')));
 
 if ($multi_cfgarray['all'] != 1) {
     $template->setVariable('URLTipp', URL_TO_LMO . '/lmo.php?action=tipp&amp;todo=wert&amp;file=' . rawurlencode($multi_cfgarray['file']));
