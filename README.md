@@ -29,7 +29,7 @@ Das Addon **Toptipper** zeigt eine Minitabelle der besten Tipper aus dem Tippspi
 |---|---|---|
 | `toptipper.php` | `addon/tipp/` | Das Addon selbst |
 | `kal.tipp` | `config/tipp/` | Konfiguration, beliebig umbenennbar |
-| `round.tpl.php`, `standard.tpl.php` | `template/tipp/` | Beispieltemplates |
+| `podium.tpl.php`, `compact.tpl.php`, `round.tpl.php`, `standard.tpl.php` | `template/tipp/` | Beispieltemplates |
 | `tipp.php` | LMO-Hauptverzeichnis | Beispielseite, die das Addon einbindet |
 
 #### Konfiguration (`config/tipp/kal.tipp`)
@@ -71,9 +71,24 @@ Die Templates liegen in `template/tipp/` und können frei erstellt werden. Die Z
 | `<!--Platz-->` | Die Platzierung der Tipper (im Block `Inhalt`) |
 | `<!--Name-->` | Der Name der Tipper (im Block `Inhalt`) |
 | `<!--Punkte-->` | Die Punkte der Tipper (im Block `Inhalt`) |
+| `<!--LabelPlatz-->`, `<!--LabelName-->`, `<!--LabelPunkte-->` | Spaltenbeschriftungen "Platz", "Tipper", "Punkte" in der Sprache des LMO |
 | `<!--Trend-->` | Pfeil ▲ oder ▼, wenn sich der Platz seit dem vorletzten Spieltag verändert hat (im Block `Inhalt`) |
 
-`round.tpl.php` ist eine moderne, abgerundete Tabelle mit Farbmarkierung für die Plätze 1 bis 3. Sie passt sich der Breite an. Die Farben lassen sich über die CSS-Variablen `--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` und `--tt-stripe` am Anfang des Templates ändern. `standard.tpl.php` ist eine schlichte Tabelle ohne Zusatzelemente.
+##### Mitgelieferte Templates
+
+![Die mitgelieferten Templates](docs/templates.png)
+
+| Template (`template=`) | Beschreibung |
+|---|---|
+| `podium` | Die ersten drei Tipper als Karten (Platz 1 in der Mitte, größer, mit Gold-, Silber- und Bronzemarkierung), ab Platz 4 eine Liste. In schmalen Bereichen (Seitenleiste, Handy) werden die Karten untereinander gestellt. |
+| `compact` | Schmale Liste ohne Rahmen, gedacht für Seitenleisten. |
+| `round` | Abgerundete Tabelle mit Titelzeile, Zebrastreifen und Farbmarkierung für die Plätze 1 bis 3. Passt sich der Breite an. |
+| `standard` | Schlichte Tabelle ohne Zusatzelemente. |
+
+- **Sprache:** `podium` und `compact` verwenden die Platzhalter `<!--LabelPlatz-->`, `<!--LabelName-->` und `<!--LabelPunkte-->`, ihre Beschriftungen folgen also der Sprache des LMO. Bei `round` und `standard` stehen die Spaltenköpfe fest auf Deutsch im Template.
+- **Farben:** Sie stehen als CSS-Variablen (`--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` usw.) am Anfang des Templates und lassen sich dort ändern.
+- **Dunkelmodus (`podium`, `compact`):** Die Templates werden dunkel, wenn ein umgebendes Element die Klasse `lmo-darkmode` hat (dunkler LMO) und die Ansicht nicht auf Hell gestellt ist. Mit der zusätzlichen Klasse `tt-dark` am Template-Element (`<div class="tt-podium tt-dark">`) sind sie immer dunkel. Ohne diese Klassen bleiben sie hell, auch wenn der Besucher ein dunkles Betriebssystem benutzt.
+- **Eigene Templates:** Am einfachsten kopierst du ein vorhandenes Template, benennst es um und trägst den Namen bei `template=` ein.
 
 ### Download
 
@@ -104,7 +119,7 @@ The **Toptipper** addon shows a mini table of the best tipsters of the predictio
 |---|---|---|
 | `toptipper.php` | `addon/tipp/` | The addon itself |
 | `kal.tipp` | `config/tipp/` | Configuration, can be renamed |
-| `round.tpl.php`, `standard.tpl.php` | `template/tipp/` | Sample templates |
+| `podium.tpl.php`, `compact.tpl.php`, `round.tpl.php`, `standard.tpl.php` | `template/tipp/` | Sample templates |
 | `tipp.php` | LMO main directory | Sample page that includes the addon |
 
 #### Configuration (`config/tipp/kal.tipp`)
@@ -146,9 +161,24 @@ The templates are in `template/tipp/` and can be created freely. The rows of the
 | `<!--Platz-->` | The place of the tipsters (inside the block `Inhalt`) |
 | `<!--Name-->` | The name of the tipsters (inside the block `Inhalt`) |
 | `<!--Punkte-->` | The points of the tipsters (inside the block `Inhalt`) |
+| `<!--LabelPlatz-->`, `<!--LabelName-->`, `<!--LabelPunkte-->` | Column titles "Place", "Predictor", "Points" in the language of the LMO |
 | `<!--Trend-->` | Arrow ▲ or ▼ if the place has changed since the matchday before the last one (inside the block `Inhalt`) |
 
-`round.tpl.php` is a modern, rounded table with colour marks for places 1 to 3. It adapts to the available width. The colours can be changed with the CSS variables `--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` and `--tt-stripe` at the top of the template. `standard.tpl.php` is a plain table without extras.
+##### Included templates
+
+![The included templates](docs/templates.png)
+
+| Template (`template=`) | Description |
+|---|---|
+| `podium` | The first three tipsters as cards (place 1 in the middle, larger, with gold, silver and bronze marks), a list from place 4. In narrow areas (sidebar, phone) the cards are stacked. |
+| `compact` | Narrow list without a frame, meant for sidebars. |
+| `round` | Rounded table with a title row, zebra stripes and colour marks for places 1 to 3. Adapts to the available width. |
+| `standard` | Plain table without extras. |
+
+- **Language:** `podium` and `compact` use the placeholders `<!--LabelPlatz-->`, `<!--LabelName-->` and `<!--LabelPunkte-->`, so their labels follow the language of the LMO. In `round` and `standard` the column titles are fixed German text in the template.
+- **Colours:** They are CSS variables (`--tt-accent`, `--tt-bg`, `--tt-text`, `--tt-line` etc.) at the top of the template and can be changed there.
+- **Dark mode (`podium`, `compact`):** The templates turn dark when a surrounding element has the class `lmo-darkmode` (dark LMO) and the view is not set to light. With the additional class `tt-dark` on the template element (`<div class="tt-podium tt-dark">`) they are always dark. Without these classes they stay light, even if the visitor uses a dark operating system.
+- **Own templates:** The easiest way is to copy an existing template, rename it and enter the name at `template=`.
 
 ### Download
 
